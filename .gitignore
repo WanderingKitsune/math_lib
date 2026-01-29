@@ -1,0 +1,21 @@
+# C++
+*.o
+*.obj
+*.exe
+*.out
+
+# Verilog/Simulation
+*.vcd
+*.vpd
+*.fsdb
+*.log
+work/
+INCA_libs/
+xcelium.d/
+simv
+simv.daidir/
+csrc/
+
+# Editor
+.vscode/
+*.swp
