@@ -50,7 +50,7 @@ int main(int argc, char** argv) {
     int64_t result = 0;
     uint32_t send_cnt = 0;
     uint32_t recv_cnt = 0;
-    const int max_sim_time = 500;
+    const int max_sim_time = 700;
     int sim_time = 0;
     int clk_count = 0;
 

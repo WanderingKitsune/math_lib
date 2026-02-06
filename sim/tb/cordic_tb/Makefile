@@ -1,31 +1,47 @@
 MODULE = cordic
-# Use absolute path or relative path carefully
 RTL_DIR = ../../../rtl
 V_SRC = $(RTL_DIR)/cordic.v
 CPP_SRC = cordic_tb.cpp
 
 VERILATOR = verilator
-VERILATOR_FLAGS = -cc --exe --trace -Wall -Wno-DECLFILENAME -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC --trace-params --trace-structs --trace-underscore
+VERILATOR_FLAGS = -cc --exe --trace -Wall -Wno-DECLFILENAME \
+                  -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC --trace-params \
+                  --trace-structs --trace-underscore \
+                  $(if $(filter command line,$(origin PIPELINE)),-GPIPELINE=$(PIPELINE))
 
-# Output executable
 SIM_EXE = ./obj_dir/V$(MODULE)
 
-.PHONY: all
+.PHONY: all sim clean test test_pipeline test_fixed
+
 all: sim
 
-.PHONY: sim
+test: test_pipeline test_fixed
+
+test_pipeline:
+	@echo "=========================================="
+	@echo "Testing PIPELINE=1 (Pipeline Mode)"
+	@echo "=========================================="
+	$(MAKE) clean
+	$(MAKE) sim PIPELINE=1
+
+test_fixed:
+	@echo "=========================================="
+	@echo "Testing PIPELINE=0 (Fixed-Delay Mode)"
+	@echo "=========================================="
+	$(MAKE) clean
+	$(MAKE) sim PIPELINE=0
+
 sim: waveform.vcd
 
 waveform.vcd: $(SIM_EXE)
 	@echo "Running simulation..."
-	$(SIM_EXE)
+	$(SIM_EXE) $(if $(filter command line,$(origin PIPELINE)),$(PIPELINE))
 
 $(SIM_EXE): $(V_SRC) $(CPP_SRC)
-	@echo "Verilating..."
+	@echo "Verilating with flags: $(VERILATOR_FLAGS)"
 	$(VERILATOR) $(VERILATOR_FLAGS) $(V_SRC) $(CPP_SRC)
 	@echo "Building..."
 	$(MAKE) -j -C obj_dir -f V$(MODULE).mk
 
-.PHONY: clean
 clean:
 	rm -rf obj_dir waveform.vcd
