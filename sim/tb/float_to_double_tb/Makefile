@@ -4,13 +4,12 @@ V_SRC = $(RTL_DIR)/float_to_double.v
 CPP_SRC = float_to_double_tb.cpp
 
 VERILATOR = verilator
-VERILATOR_FLAGS = -cc --exe --trace -Wall -Wno-DECLFILENAME \
-                  -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC --trace-params \
-                  --trace-structs --trace-underscore
+VERILATOR_FLAGS = -cc --exe --trace -Wall -Wno-DECLFILENAME
 
 SIM_EXE = ./obj_dir/V$(MODULE)
 
 .PHONY: all sim clean
+
 all: sim
 
 sim: waveform.vcd

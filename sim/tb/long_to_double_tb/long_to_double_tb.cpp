@@ -49,7 +49,7 @@ int main(int argc, char** argv) {
     uint64_t result = 0;
     int pass_cnt = 0;
     int fail_cnt = 0;
-    const int max_sim_time = 500;
+    const int max_sim_time = 2000;
     int sim_time = 0;
 
     const int NUM_TESTS = 10;

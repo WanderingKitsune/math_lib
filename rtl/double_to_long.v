@@ -39,11 +39,11 @@ module double_to_long
 // IEEE 754 Double Precision Format
 //*****************************************************************************
 //
+//  63       62-52          51-0
 // +-------+------------+--------------------+
-// | sign  |  exponent  |     fraction       |
 // |   1   |     11     |        52          |
 // +-------+------------+--------------------+
-//  63       62-52          51-0
+//   sign     exponent        fraction
 //
 // Value Calculation:
 //   Normalized:  (-1)^sign * 2^(exponent-1023) * (1.fraction)
@@ -54,11 +54,10 @@ module double_to_long
 //   exp_unbiased > 63:  result = 0x8000000000000000 (overflow)
 //   Otherwise: shift mantissa right by (63 - exp_unbiased) bits
 //
+//*****************************************************************************
 generate
-   //*****************************************************************************
    // PIPELINE MODE: 4-cycle latency with full handshaking
    // Uses barrel shifter for single-cycle conversion
-   //*****************************************************************************
    if (PIPELINE) begin : gen_pipeline
       reg  [3:0]    valid_pipe;
 
@@ -148,12 +147,9 @@ generate
          end
       end
    end
-
-   //*****************************************************************************
    // STATE MACHINE MODE: Variable latency, minimal resources
    // Uses iterative shifting instead of barrel shifter
    // Based on fpu-master implementation
-   //*****************************************************************************
    else begin : gen_fsm
       // State machine states
       localparam IDLE         = 3'd0,

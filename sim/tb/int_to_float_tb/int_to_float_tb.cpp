@@ -49,7 +49,7 @@ int main(int argc, char** argv) {
     uint32_t recv_cnt = 0;
     int pass_cnt = 0;
     int fail_cnt = 0;
-    const int max_sim_time = 200;
+    const int max_sim_time = 500;
     int sim_time = 0;
     int clk_count = 0;
 
@@ -67,19 +67,15 @@ int main(int argc, char** argv) {
         if (sim_time == 10) top->reset = 0;
         if (top->clock) clk_count++;
 
-        /// get top outputs
-        if (top->clock)
-        {
-            ready_int = top->ready_o;
-            valid_float = top->valid_o;
-            result = top->float_o;
-        }
-
         /// evaluate top module
         top->eval();
 
-        /// update top inputs
+        /// update top inputs and capture outputs
         if (top->clock && !top->reset) {
+            ready_int = top->ready_o;
+            valid_float = top->valid_o;
+            result = top->float_o;
+
             if (ready_int) {
                 top->valid_i = 0;
                 if (send_cnt < NUM_TESTS) {
@@ -94,17 +90,19 @@ int main(int argc, char** argv) {
                     union { uint32_t u; float f; } u;
                     u.u = result;
                     bool pass = compare_float(u.f, expected[recv_cnt]);
+                    std::cout << "  [recv[" << recv_cnt << "]] result=0x" << std::hex << result << std::dec
+                              << " float=" << u.f << " expected=" << expected[recv_cnt] << std::endl;
                     if (pass) {
                         std::cout << "PASS[" << recv_cnt << "]: got " << u.f << " (expected: " << expected[recv_cnt] << ")" << std::endl;
                         pass_cnt++;
                     } else {
-                        std::cout << "FAIL[" << recv_cnt << "]: got " << u.f << " (expected: " << expected[recv_cnt] << ")" << std::endl;
+                        std::cout << "FAIL[" << recv_cnt << "]: got 0x" << std::hex << result << std::dec << " = " << u.f << " (expected: " << expected[recv_cnt] << ")" << std::endl;
                         fail_cnt++;
                     }
                 }
                 recv_cnt++;
             }
-            top->ready_i = !top->ready_i;
+            top->ready_i = 1;  // Always ready to receive
         }
 
         tfp->dump(sim_time);

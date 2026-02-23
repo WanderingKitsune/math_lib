@@ -1,12 +1,15 @@
 MODULE = int_to_float
 RTL_DIR = ../../../rtl
-V_SRC = $(RTL_DIR)/int_to_float.v
+V_SRC = $(RTL_DIR)/int_to_float.v $(RTL_DIR)/log2.v
 CPP_SRC = int_to_float_tb.cpp
+
+PIPELINE ?= 1
 
 VERILATOR = verilator
 VERILATOR_FLAGS = -cc --exe --trace -Wall -Wno-DECLFILENAME \
-                  -Wno-WIDTHEXPAND -Wno-WIDTHTRUNC --trace-params \
-                  --trace-structs --trace-underscore
+                  -Wno-UNUSEDSIGNAL \
+                  --trace-params --trace-structs --trace-underscore \
+                  -DPIPELINE=$(PIPELINE)
 
 SIM_EXE = ./obj_dir/V$(MODULE)
 

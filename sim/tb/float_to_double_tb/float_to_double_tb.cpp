@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: MIT
  *
  * @file        float_to_double_tb.cpp
- * @brief       float_to_double Testbench (C++) — multi-value test
+ * @brief       float_to_double Testbench (C++) - pure combinational
  ******************************************************************************/
 
 #include "Vfloat_to_double.h"
@@ -13,7 +13,7 @@
 #include <iostream>
 #include <cmath>
 
-static uint32_t float_to_bits(float f) {
+static uint64_t float_to_bits(float f) {
     union { float f; uint32_t u; } u;
     u.f = f;
     return u.u;
@@ -25,14 +25,6 @@ static uint64_t double_to_bits(double d) {
     return u.u;
 }
 
-static bool compare_double(double a, double b) {
-    // Allow small relative error due to conversion precision
-    if (a == b) return true;
-    double diff = std::fabs(a - b);
-    double max_val = std::fmax(std::fabs(a), std::fabs(b));
-    return diff < 0.0001 || diff / max_val < 0.0001;
-}
-
 int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Verilated::traceEverOn(true);
@@ -42,85 +34,88 @@ int main(int argc, char** argv) {
     top->trace(tfp, 99);
     tfp->open("waveform.vcd");
 
-    top->clock = 0;
-    top->reset = 1;
-    top->valid_i = 0;
-    top->ready_i = 1;
-    top->float_i = 0;
-
-    bool ready_float = 0;
-    bool valid_double = 0;
-    uint64_t result = 0;
-    uint32_t send_cnt = 0;
-    uint32_t recv_cnt = 0;
     int pass_cnt = 0;
     int fail_cnt = 0;
-    const int max_sim_time = 200;
-    int sim_time = 0;
-    int clk_count = 0;
 
-    const int NUM_TESTS = 10;
-    float test_values[NUM_TESTS] = {0.0f, 1.0f, -1.0f, 3.1415926f, -2.71828f, 
-                                     1.5f, -0.5f, 100.5f, -100.5f, 0.0001f};
-    double expected[NUM_TESTS] = {0.0, 1.0, -1.0, 3.1415926, -2.71828, 
-                                   1.5, -0.5, 100.5, -100.5, 0.0001};
+    const int NUM_TESTS = 13;
+    float test_values[NUM_TESTS] = {
+        0.0f,           // zero
+        -0.0f,          // negative zero
+        1.0f,           // 1.0
+        -1.0f,          // -1.0
+        100.0f,         // 100
+        -100.0f,        // -100
+        3.14159265f,    // pi
+        1.234567e10f,   // large value
+        1.17549435e-38f, // min normal
+        0x00000001,     // min denormal (smallest positive)
+        0x00800000,     // larger denormal
+        INFINITY,       // infinity
+        -INFINITY       // negative infinity
+    };
+
+    uint32_t input_bits[NUM_TESTS] = {
+        0x00000000,  // zero
+        0x80000000,  // negative zero
+        0x3f800000,  // 1.0
+        0xbf800000,  // -1.0
+        0x42c80000,  // 100
+        0xc2c80000,  // -100
+        0x40490fdb,  // pi
+        0x5037f6fe,  // large value
+        0x00800000,  // min normal
+        0x00000001,  // min denormal
+        0x00400000,  // larger denormal
+        0x7f800000,  // infinity
+        0xff800000   // negative infinity
+    };
 
     std::cout << "=== float_to_double Testbench ===" << std::endl;
-    std::cout << "Sending " << NUM_TESTS << " test values..." << std::endl;
+    std::cout << "Testing " << NUM_TESTS << " values..." << std::endl;
 
-    while (!Verilated::gotFinish() && sim_time < max_sim_time) {
-        sim_time++;
-        top->clock = !top->clock;
-
-        if (sim_time == 10) top->reset = 0;
-        if (top->clock) clk_count++;
-
-        /// get top outputs
-        if (top->clock)
-        {
-            ready_float = top->ready_o;
-            valid_double = top->valid_o;
-            result = top->double_o;
-        }
-
-        /// evaluate top module
+    for (int i = 0; i < NUM_TESTS; i++) {
+        top->float_i = input_bits[i];
         top->eval();
+        tfp->dump(i);
 
-        /// update top inputs
-        if (top->clock && !top->reset) {
-            if (ready_float) {
-                top->valid_i = 0;
-                if (send_cnt < NUM_TESTS) {
-                    top->float_i = float_to_bits(test_values[send_cnt]);
-                    top->valid_i = 1;
-                    std::cout << "Sent[" << send_cnt << "]: " << test_values[send_cnt] << " (expected double: " << expected[send_cnt] << ")" << std::endl;
-                    send_cnt++;
-                }
-            }
-            if (valid_double && top->ready_i) {
-                if (recv_cnt < NUM_TESTS) {
-                    union { uint64_t u; double d; } u;
-                    u.u = result;
-                    bool pass = compare_double(u.d, expected[recv_cnt]);
-                    if (pass) {
-                        std::cout << "PASS[" << recv_cnt << "]: got " << u.d << " (expected: " << expected[recv_cnt] << ")" << std::endl;
-                        pass_cnt++;
-                    } else {
-                        std::cout << "FAIL[" << recv_cnt << "]: got " << u.d << " (expected: " << expected[recv_cnt] << ")" << std::endl;
-                        fail_cnt++;
-                    }
-                }
-                recv_cnt++;
-            }
-            top->ready_i = !top->ready_i;
+        uint64_t result = top->double_o;
+
+        union { uint64_t u; double d; } u;
+        u.u = result;
+
+        double input_float = *reinterpret_cast<float*>(&input_bits[i]);
+        double expected = static_cast<double>(input_float);
+
+        bool pass = false;
+        if (std::isnan(expected)) {
+            pass = std::isnan(u.d);
+        } else if (std::isinf(expected)) {
+            pass = std::isinf(u.d) && ((expected > 0) == (u.d > 0));
+        } else {
+            double diff = std::fabs(u.d - expected);
+            double rel_err = expected != 0 ? diff / std::fabs(expected) : diff;
+            pass = (diff < 1e-6) || (rel_err < 1e-9);
         }
 
-        tfp->dump(sim_time);
+        if (pass) {
+            std::cout << "PASS[" << i << "]: 0x" << std::hex << input_bits
+                      << " -> " << std::dec << u.d << " (expected: " << expected << ")" << std::endl;
+            pass_cnt++;
+        } else {
+            std::cout << "FAIL[" << i << "]: 0x" << std::hex << input_bits
+                      << " -> " << std::dec << u.d << " (expected: " << expected << ")" << std::endl;
+            fail_cnt++;
+        }
     }
 
     std::cout << "=== Test Complete ===" << std::endl;
-    std::cout << "Received: " << recv_cnt << " values" << std::endl;
     std::cout << "PASSED: " << pass_cnt << ", FAILED: " << fail_cnt << std::endl;
+
+    if (fail_cnt > 0) {
+        std::cout << "TEST FAILED" << std::endl;
+    } else {
+        std::cout << "TEST PASSED" << std::endl;
+    }
 
     tfp->close();
     delete tfp;

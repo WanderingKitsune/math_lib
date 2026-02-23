@@ -105,6 +105,24 @@ test-fixed:
 		fi; \
 	done
 
+# Build and test all enabled modules
+all: init_results
+	@echo ""
+	@echo "=========================================="
+	@echo "  Testing All Modules [PIPELINE=$(PIPELINE)]"
+	@echo "=========================================="
+	@for mod in $(ACTIVE_MODULES); do \
+		echo ""; \
+		echo "Testing Module: $$mod"; \
+		echo "=========================================="; \
+		if $(MAKE) -C tb/$$mod\_tb clean sim PIPELINE=$(PIPELINE) 2>&1; then \
+			echo "$$mod" >> $(RESULT_DIR)/success; \
+		else \
+			echo "$$mod" >> $(RESULT_DIR)/failed; \
+		fi; \
+	done
+	@$(MAKE) report
+
 # Initialize result tracking for single mode
 init_results:
 	@mkdir -p $(RESULT_DIR)

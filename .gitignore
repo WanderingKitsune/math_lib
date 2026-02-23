@@ -19,3 +19,9 @@ csrc/
 # Editor
 .vscode/
 *.swp
+
+# macOS
+.DS_Store
+
+# Project
+PLAN.md

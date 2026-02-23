@@ -52,7 +52,7 @@ module float_to_int
 //   exp_unbiased < 0:   result = 0 (underflow)
 //   exp_unbiased > 31:  result = 0x80000000 (overflow)
 //   Otherwise: shift mantissa right by (31 - exp_unbiased) bits
-//
+//*****************************************************************************
 generate
    // PIPELINE MODE: 3-cycle latency with full handshaking
    // Uses barrel shifter for single-cycle conversion
@@ -148,12 +148,8 @@ generate
          end
       end
    end
-
-   //*****************************************************************************
-   // STATE MACHINE MODE: Variable latency, minimal resources
    // Uses iterative shifting instead of barrel shifter
    // Based on fpu-master implementation
-   //*****************************************************************************
    else begin : gen_fsm
       // State machine states
       localparam IDLE         = 3'd0,
