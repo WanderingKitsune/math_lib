@@ -7,6 +7,12 @@
 //               Returns the number of bits needed to represent the input value
 //               clog2(0) = 0, clog2(1) = 0, clog2(2) = 1, clog2(3) = 2, etc.
 //               Combinational logic with 0 latency
+// Repository:  https://github.com/WanderingKitsune/math_lib
+//
+// Modification History:
+// Ver   Who       Date        Changes
+// ----  ----  ----------  ----------------------------------------------------
+// 1.0   wk    2026/02/23  Initial release
 //*****************************************************************************
 
 module log2 #(

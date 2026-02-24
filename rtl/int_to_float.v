@@ -4,6 +4,12 @@
 //
 // File:        int_to_float.v
 // Description: 32-bit Integer to IEEE 754 Single-Precision Converter
+// Repository:  https://github.com/WanderingKitsune/math_lib
+//
+// Modification History:
+// Ver   Who       Date        Changes
+// ----  ----  ----------  ----------------------------------------------------
+// 1.0   wk    2026/02/05  Initial release
 //*****************************************************************************
 
 module int_to_float

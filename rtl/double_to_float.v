@@ -5,6 +5,12 @@
 // File:        double_to_float.v
 // Description: IEEE 754 Double-Precision to Single-Precision Converter
 //              Pure combinational logic, 0 latency
+// Repository:  https://github.com/WanderingKitsune/math_lib
+//
+// Modification History:
+// Ver   Who       Date        Changes
+// ----  ----  ----------  ----------------------------------------------------
+// 1.0   wk    2026/02/05  Initial release
 //*****************************************************************************
 //
 // IEEE 754 Format:

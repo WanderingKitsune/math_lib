@@ -4,7 +4,15 @@
  *
  * @file        log2_tb.cpp
  * @brief       log2 Testbench (C++) - $clog2 equivalent
- *              Tests combinational log2 module with various input values
+ * @see         https://github.com/WanderingKitsune/math_lib
+ *
+ * @details     This file contains the C++ testbench for verifying the
+ *              log2 module using Verilator.
+ *
+ * Modification History:
+ * Ver   Who  Date        Changes
+ * ----  ---- ----------  -----------------------------------------------------
+ * 1.0        2026/02/23  Initial release
  ******************************************************************************/
 
 #include "Vlog2.h"

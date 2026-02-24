@@ -4,6 +4,15 @@
  *
  * @file        int_to_float_tb.cpp
  * @brief       int_to_float Testbench (C++) — multi-value test
+ * @see         https://github.com/WanderingKitsune/math_lib
+ *
+ * @details     This file contains the C++ testbench for verifying the
+ *              int_to_float module using Verilator.
+ *
+ * Modification History:
+ * Ver   Who  Date        Changes
+ * ----  ---- ----------  -----------------------------------------------------
+ * 1.0        2026/02/05  Initial release
  ******************************************************************************/
 
 #include "Vint_to_float.h"

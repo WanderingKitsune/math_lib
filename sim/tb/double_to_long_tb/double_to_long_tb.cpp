@@ -4,6 +4,15 @@
  *
  * @file        double_to_long_tb.cpp
  * @brief       double_to_long Testbench (C++) — multi-value test
+ * @see         https://github.com/WanderingKitsune/math_lib
+ *
+ * @details     This file contains the C++ testbench for verifying the
+ *              double_to_long module using Verilator.
+ *
+ * Modification History:
+ * Ver   Who  Date        Changes
+ * ----  ---- ----------  -----------------------------------------------------
+ * 1.0        2026/02/05  Initial release
  ******************************************************************************/
 
 #include "Vdouble_to_long.h"

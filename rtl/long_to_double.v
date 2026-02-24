@@ -4,6 +4,12 @@
 //
 // File:        long_to_double.v
 // Description: 64-bit Integer to IEEE 754 Double-Precision Converter
+// Repository:  https://github.com/WanderingKitsune/math_lib
+//
+// Modification History:
+// Ver   Who       Date        Changes
+// ----  ----  ----------  ----------------------------------------------------
+// 1.0   wk    2026/02/05  Initial release
 //*****************************************************************************
 
 module long_to_double

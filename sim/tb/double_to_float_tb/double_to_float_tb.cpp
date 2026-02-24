@@ -4,6 +4,15 @@
  *
  * @file        double_to_float_tb.cpp
  * @brief       double_to_float Testbench (C++) - pure combinational
+ * @see         https://github.com/WanderingKitsune/math_lib
+ *
+ * @details     This file contains the C++ testbench for verifying the
+ *              double_to_float module using Verilator.
+ *
+ * Modification History:
+ * Ver   Who  Date        Changes
+ * ----  ---- ----------  -----------------------------------------------------
+ * 1.0        2026/02/05  Initial release
  ******************************************************************************/
 
 #include "Vdouble_to_float.h"
