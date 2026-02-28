@@ -9,4 +9,4 @@ MODULES := \
     float_to_double \
     double_to_long \
     long_to_double \
-    cordic
+    int_sin

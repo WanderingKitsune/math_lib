@@ -1,7 +1,7 @@
-MODULE = cordic
+MODULE = int_sin
 RTL_DIR = ../../../rtl
-V_SRC = $(RTL_DIR)/cordic.v
-CPP_SRC = cordic_tb.cpp
+V_SRC = $(RTL_DIR)/int_sin.v
+CPP_SRC = int_sin_tb.cpp
 
 VERILATOR = verilator
 VERILATOR_FLAGS = -cc --exe --trace -Wall -Wno-DECLFILENAME \

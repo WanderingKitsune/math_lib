@@ -17,8 +17,8 @@ module long_to_double
    parameter PIPELINE = 0
 )
 (
-   input         clock,
-   input         reset,
+   input         clk,
+   input         rst,
    input  [63:0] long_i,
    input         valid_i,
    output        ready_o,
@@ -85,8 +85,8 @@ generate
       assign valid_o = s5_valid;
       assign double_o = s5_result;
 
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             s0_valid <= 1'b0;
             s0_sign <= 1'b0;
             s0_abs <= 64'd0;
@@ -201,8 +201,8 @@ generate
       assign valid_o = result_valid;
       assign double_o = result;
 
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             state <= IDLE;
             input_reg <= 64'd0;
             result_valid <= 1'b0;

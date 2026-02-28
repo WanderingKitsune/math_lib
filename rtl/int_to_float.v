@@ -17,8 +17,8 @@ module int_to_float
    parameter PIPELINE = 0
 )
 (
-   input         clock,
-   input         reset,
+   input         clk,
+   input         rst,
    input  [31:0] int_i,
    input         valid_i,
    output        ready_o,
@@ -82,8 +82,8 @@ generate
       assign valid_o = s5_valid;
       assign float_o = s5_result;
 
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             s0_valid <= 1'b0;
             s0_sign <= 1'b0;
             s0_abs <= 32'd0;
@@ -196,8 +196,8 @@ generate
       assign valid_o = result_valid;
       assign float_o = result;
 
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             state <= IDLE;
             input_reg <= 32'd0;
             result_valid <= 1'b0;

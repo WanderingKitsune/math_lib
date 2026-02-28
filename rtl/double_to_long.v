@@ -19,9 +19,9 @@ module double_to_long
    parameter PIPELINE            = 0   // 0=State machine, 1=Pipeline
 )
 (
-  // Clock & Reset
-  input                          clock,
-  input                          reset,
+  // clk & rst
+  input                          clk,
+  input                          rst,
 
   // AXI-Stream-like Handshake
   // Inputs
@@ -91,8 +91,8 @@ generate
       assign valid_o = valid_pipe[3];
       assign long_o  = result_s3;
 
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             valid_pipe <= 4'b0000;
             sign_s0 <= 1'b0;
             exp_unbiased_s0 <= 12'd0;
@@ -176,8 +176,8 @@ generate
       assign long_o  = result;
 
       // Sequential logic
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             state <= IDLE;
             input_reg <= 64'd0;
             result_valid <= 1'b0;

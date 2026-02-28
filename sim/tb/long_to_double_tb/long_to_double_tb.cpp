@@ -44,8 +44,8 @@ int main(int argc, char** argv) {
     top->trace(tfp, 99);
     tfp->open("waveform.vcd");
 
-    top->clock = 0;
-    top->reset = 1;
+    top->clk = 0;
+    top->rst = 1;
     top->valid_i = 0;
     top->ready_i = 1;
     top->long_i = 0;
@@ -75,18 +75,18 @@ int main(int argc, char** argv) {
 
     while (!Verilated::gotFinish() && sim_time < max_sim_time) {
         sim_time++;
-        top->clock = !top->clock;
+        top->clk = !top->clk;
 
-        if (sim_time == 10) top->reset = 0;
+        if (sim_time == 10) top->rst = 0;
 
         top->eval();
 
-        if (top->clock) {
+        if (top->clk) {
             valid_double = top->valid_o;
             result = top->double_o;
         }
 
-        if (top->clock && !top->reset) {
+        if (top->clk && !top->rst) {
             if (valid_double && top->ready_i && recv_idx < NUM_TESTS) {
                 union { uint64_t u; double d; } u;
                 u.u = result;

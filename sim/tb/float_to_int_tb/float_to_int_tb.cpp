@@ -36,8 +36,8 @@ int main(int argc, char** argv) {
     top->trace(tfp, 99);
     tfp->open("waveform.vcd");
 
-    top->clock = 0;
-    top->reset = 1;
+    top->clk = 0;
+    top->rst = 1;
     top->valid_i = 0;
     top->ready_i = 1;
     top->float_i = 0;
@@ -60,13 +60,13 @@ int main(int argc, char** argv) {
 
     while (!Verilated::gotFinish() && sim_time < max_sim_time) {
         sim_time++;
-        top->clock = !top->clock;
+        top->clk = !top->clk;
 
-        if (sim_time == 10) top->reset = 0;
-        if (top->clock) clk_count++;
+        if (sim_time == 10) top->rst = 0;
+        if (top->clk) clk_count++;
 
         /// get top outputs
-        if (top->clock)
+        if (top->clk)
         {
             ready_float =  top->ready_o;
             valid_int = top->valid_o;
@@ -77,7 +77,7 @@ int main(int argc, char** argv) {
         top->eval();
 
         /// update top inputs
-        if (top->clock && !top->reset) {
+        if (top->clk && !top->rst) {
             if (ready_float) {
                 top->valid_i = 0;
                 if (send_cnt < NUM_TESTS) {

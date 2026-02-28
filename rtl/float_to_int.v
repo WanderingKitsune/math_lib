@@ -18,9 +18,9 @@ module float_to_int
    parameter PIPELINE            = 0   // 0=State machine, 1=Pipeline
 )
 (
-  // Clock & Reset
-  input                          clock,
-  input                          reset,
+  // clk & rst
+  input                          clk,
+  input                          rst,
 
   // AXI-Stream-like Handshake
   // Inputs
@@ -96,8 +96,8 @@ generate
       assign valid_o = valid_pipe[3];
       assign int_o   = result_s3;
 
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             valid_pipe <= 4'b0000;
             fraction_s0 <= 23'd0;
             sign_s0 <= 1'b0;
@@ -176,8 +176,8 @@ generate
       assign int_o   = result;
 
       // Sequential logic
-      always @(posedge clock) begin
-         if (reset) begin
+      always @(posedge clk) begin
+         if (rst) begin
             state <= IDLE;
             input_reg <= 32'd0;
             result_valid <= 1'b0;
