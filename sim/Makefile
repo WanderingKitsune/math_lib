@@ -6,7 +6,7 @@
 # Description: Top-level testbench runner for math_lib
 #=============================================================================
 
-.DEFAULT_GOAL := help
+.DEFAULT_GOAL := all-modes
 
 -include modules.mk
 
@@ -32,6 +32,7 @@ help:
 	@echo ""
 	@echo "Main Targets:"
 	@echo "  make help         - Show this help message"
+	@echo "  make              - Test all modules in both PIPELINE=0 and PIPELINE=1 modes"
 	@echo "  make all          - Build and test all enabled modules (default: PIPELINE=1)"
 	@echo "  make all-modes    - Test all modules in both PIPELINE=0 and PIPELINE=1 modes"
 	@echo "  make clean        - Clean all build artifacts"
@@ -49,7 +50,7 @@ help:
 	@echo "  PIPELINE=1        - Use pipeline mode (fixed latency, high throughput)"
 	@echo ""
 	@echo "Examples:"
-	@echo "  make                          # Build all modules with default mode"
+	@echo "  make                          # Test all modules in both modes"
 	@echo "  make PIPELINE=0               # Build all with state machine mode"
 	@echo "  make float_to_int PIPELINE=0  # Test specific module with state machine"
 	@echo "  make all-modes                # Test both modes"
