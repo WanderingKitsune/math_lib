@@ -1,5 +1,5 @@
 //*****************************************************************************
-// Copyright (C) 2025 WanderingKitsune. All rights reserved.
+// Copyright (C) 2025 dozecat. All rights reserved.
 // SPDX-License-Identifier: MIT
 //
 // File:         log2.v
@@ -7,7 +7,7 @@
 //               Returns the number of bits needed to represent the input value
 //               clog2(0) = 0, clog2(1) = 0, clog2(2) = 1, clog2(3) = 2, etc.
 //               Combinational logic with 0 latency
-// Repository:  https://github.com/WanderingKitsune/math_lib
+// Repository:  https://github.com/dozecat/math_lib
 //
 // Modification History:
 // Ver   Who       Date        Changes

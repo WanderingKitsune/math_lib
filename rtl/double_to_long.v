@@ -1,12 +1,12 @@
 //*****************************************************************************
-// Copyright (C) 2025 WanderingKitsune. All rights reserved.
+// Copyright (C) 2025 dozecat. All rights reserved.
 // SPDX-License-Identifier: MIT
 //
 // File:        double_to_long.v
 // Description: IEEE 754 Double-Precision to 64-bit Integer Converter
 //              PIPELINE=1: 4-cycle pipeline with full handshaking
 //              PIPELINE=0: State machine, variable latency, minimal resources
-// Repository:  https://github.com/WanderingKitsune/math_lib
+// Repository:  https://github.com/dozecat/math_lib
 //
 // Modification History:
 // Ver   Who       Date        Changes

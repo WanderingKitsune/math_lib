@@ -1,10 +1,10 @@
 /******************************************************************************
- * Copyright (C) 2025 WanderingKitsune. All rights reserved.
+ * Copyright (C) 2025 dozecat. All rights reserved.
  * SPDX-License-Identifier: MIT
  *
  * @file        double_to_float_tb.cpp
  * @brief       double_to_float Testbench (C++) - pure combinational
- * @see         https://github.com/WanderingKitsune/math_lib
+ * @see         https://github.com/dozecat/math_lib
  *
  * @details     This file contains the C++ testbench for verifying the
  *              double_to_float module using Verilator.

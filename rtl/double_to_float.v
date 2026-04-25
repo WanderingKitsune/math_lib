@@ -1,11 +1,11 @@
 //*****************************************************************************
-// Copyright (C) 2025 WanderingKitsune. All rights reserved.
+// Copyright (C) 2025 dozecat. All rights reserved.
 // SPDX-License-Identifier: MIT
 //
 // File:        double_to_float.v
 // Description: IEEE 754 Double-Precision to Single-Precision Converter
 //              Pure combinational logic, 0 latency
-// Repository:  https://github.com/WanderingKitsune/math_lib
+// Repository:  https://github.com/dozecat/math_lib
 //
 // Modification History:
 // Ver   Who       Date        Changes

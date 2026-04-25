@@ -1,10 +1,10 @@
 /******************************************************************************
- * Copyright (C) 2025 WanderingKitsune. All rights reserved.
+ * Copyright (C) 2025 dozecat. All rights reserved.
  * SPDX-License-Identifier: MIT
  *
  * @file        log2_tb.cpp
  * @brief       log2 Testbench (C++) - $clog2 equivalent
- * @see         https://github.com/WanderingKitsune/math_lib
+ * @see         https://github.com/dozecat/math_lib
  *
  * @details     This file contains the C++ testbench for verifying the
  *              log2 module using Verilator.

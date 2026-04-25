@@ -1,10 +1,10 @@
 //*****************************************************************************
-// Copyright (C) 2025 WanderingKitsune. All rights reserved.
+// Copyright (C) 2025 dozecat. All rights reserved.
 // SPDX-License-Identifier: MIT
 //
 // File:        long_to_double.v
 // Description: 64-bit Integer to IEEE 754 Double-Precision Converter
-// Repository:  https://github.com/WanderingKitsune/math_lib
+// Repository:  https://github.com/dozecat/math_lib
 //
 // Modification History:
 // Ver   Who       Date        Changes

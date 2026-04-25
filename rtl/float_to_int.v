@@ -1,11 +1,11 @@
 //*****************************************************************************
-// Copyright (C) 2025 WanderingKitsune. All rights reserved.
+// Copyright (C) 2025 dozecat. All rights reserved.
 // SPDX-License-Identifier: MI//
 // File:        float_to_int.v
 // Description: IEEE 754 Floating-Point to Integer Converter
 //              PIPELINE=1: 3-cycle pipeline with full handshaking
 //              PIPELINE=0: State machine, variable latency, minimal resources
-// Repository:  https://github.com/WanderingKitsune/math_lib
+// Repository:  https://github.com/dozecat/math_lib
 //
 // Modification History:
 // Ver   Who       Date        Changes

@@ -1,10 +1,10 @@
 /******************************************************************************
- * Copyright (C) 2025 WanderingKitsune. All rights reserved.
+ * Copyright (C) 2025 dozecat. All rights reserved.
  * SPDX-License-Identifier: MIT
  *
  * @file        double_to_long_tb.cpp
  * @brief       double_to_long Testbench (C++) — multi-value test
- * @see         https://github.com/WanderingKitsune/math_lib
+ * @see         https://github.com/dozecat/math_lib
  *
  * @details     This file contains the C++ testbench for verifying the
  *              double_to_long module using Verilator.

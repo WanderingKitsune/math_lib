@@ -72,7 +72,7 @@ Please ensure the following tools are installed:
 
 MIT License
 
-Copyright (c) 2025 WanderingKitsune
+Copyright (c) 2025 dozecat
 
 ---
 
@@ -146,4 +146,4 @@ make clean
 
 MIT License
 
-Copyright (c) 2025 WanderingKitsune
+Copyright (c) 2025 dozecat
